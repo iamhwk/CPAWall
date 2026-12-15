@@ -1,0 +1,45 @@
+{
+ "note": "reps=3, medians; the 256-entry point did not finish within the 10-minute limit with the expansion (and was stopped)",
+ "rows": [
+  {
+   "policy_entries": 8,
+   "grants": 4,
+   "depth0_ms": 0.6,
+   "depth0_witnesses": 17,
+   "depth2_ms": 1.1,
+   "depth2_witnesses": 29
+  },
+  {
+   "policy_entries": 16,
+   "grants": 8,
+   "depth0_ms": 1.6,
+   "depth0_witnesses": 46,
+   "depth2_ms": 3.7,
+   "depth2_witnesses": 92
+  },
+  {
+   "policy_entries": 32,
+   "grants": 16,
+   "depth0_ms": 6.5,
+   "depth0_witnesses": 88,
+   "depth2_ms": 11.7,
+   "depth2_witnesses": 163
+  },
+  {
+   "policy_entries": 64,
+   "grants": 32,
+   "depth0_ms": 16.8,
+   "depth0_witnesses": 176,
+   "depth2_ms": 35.3,
+   "depth2_witnesses": 280
+  },
+  {
+   "policy_entries": 128,
+   "grants": 64,
+   "depth0_ms": 172.0,
+   "depth0_witnesses": 255,
+   "depth2_ms": 1203.0,
+   "depth2_witnesses": 535
+  }
+ ]
+}

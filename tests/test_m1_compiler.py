@@ -115,3 +115,36 @@ class SerializationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DoubleStarExpansionTest(unittest.TestCase):
+    """A grant whose excess lies where a '**' pattern partly overlaps another
+    pattern; patterns.intersection cannot state that overlap, so the check
+    finds it only through the '**' expansion (case p666 of the analyzer
+    evaluation, eval/analyzer_eval.py)."""
+    POLICY = {"repo://git.test/acme/pay*/**": {"push": "deny", "read": "deny", "comment": "allow"},
+              "repo://git.test/**": {"read": "ask"},
+              "repo://git.test/acme/*": {"comment": "allow", "read": "allow"}}
+    GRANTS = {"mcp": [{"server": "github", "resource": "repo://git.test/*/*/payments",
+                       "ops": {"comment": "allow", "read": "ask", "push": "allow"}}]}
+
+    def flagged(self, depth):
+        from bulkhead.policy import compiler as C
+        saved = C.EXPAND_DEPTH
+        C.EXPAND_DEPTH = depth
+        try:
+            return {(r, i.op) for i in small(self.POLICY, self.GRANTS).check
+                    if i.kind == "excess" for r in i.rules}
+        finally:
+            C.EXPAND_DEPTH = saved
+
+    def test_found_with_expansion(self):
+        rule = "grants.mcp[0] resource repo://git.test/*/*/payments (server github)"
+        self.assertIn((rule, "read"), self.flagged(2))
+        self.assertNotIn((rule, "read"), self.flagged(0))
+
+    def test_expand(self):
+        from bulkhead.policy.compiler import expand_double_star
+        self.assertEqual(expand_double_star("repo://h/a/**", 2),
+                         ["repo://h/a", "repo://h/a/*", "repo://h/a/*/*"])
+        self.assertEqual(expand_double_star("repo://h/a/b", 2), ["repo://h/a/b"])

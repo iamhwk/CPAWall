@@ -201,14 +201,51 @@ def _relation(rules, entries, granted, policy):
     return "unbacked"
 
 
-def witnesses(compiled, onto, inventory=()):
+# How many single-segment wildcards a '**' stands for when the check looks
+# for overlaps that patterns.intersection cannot state (0 disables).
+EXPAND_DEPTH = 2
+
+
+def expand_double_star(pattern, depth=EXPAND_DEPTH):
+    """The patterns obtained by replacing each '**' of `pattern` with 0..depth
+    single-segment wildcards ('*'), e.g. a/** -> a, a/*, a/*/*."""
+    sch, segs = patterns.split(pattern)
+    outs = [[]]
+    for s in segs:
+        if s == "**":
+            outs = [o + ["*"] * k for o in outs for k in range(depth + 1)]
+        else:
+            outs = [o + [s] for o in outs]
+    return [f"{sch}://" + "/".join(o) for o in outs]
+
+
+def witnesses(compiled, onto, inventory=(), depth=None):
     """The inventory, representatives of every pattern, and representatives
-    of every pairwise intersection, so that partial overlaps are seen."""
+    of every pairwise intersection, so that partial overlaps are seen.
+
+    patterns.intersection cannot state the overlap of a '**' pattern with a
+    pattern that neither covers nor is covered by it (Section IV-B of the
+    paper); for those, the '**' is also expanded into up to `depth`
+    single-segment wildcards and the expanded patterns are intersected
+    pairwise. This finds every such overlap that is at most `depth`
+    segments deeper than the '**'."""
+    depth = EXPAND_DEPTH if depth is None else depth
     pats = sorted({r.pattern for r in compiled.rules} | {e.pattern for e in compiled.entries})
     pats = [p for p in pats if patterns.scheme(p) in onto.schemes]
-    meets = [patterns.intersection(p, q) for i, p in enumerate(pats) for q in pats[i + 1:]]
+    pairs = [(p, q) for i, p in enumerate(pats) for q in pats[i + 1:]]
+    meets = [patterns.intersection(p, q) for p, q in pairs]
+    extra = []
+    if depth:
+        # only where the plain intersection could not be stated and one side
+        # has a '**': intersect the expansions of both sides
+        for (p, q), m in zip(pairs, meets):
+            if m or ("**" not in patterns.split(p)[1] and "**" not in patterns.split(q)[1]):
+                continue
+            ep, eq = expand_double_star(p, depth), expand_double_star(q, depth)
+            extra += [patterns.intersection(x, y) for x in ep for y in eq]
     pats += [m for m in meets if m and m not in pats]
     names = list(inventory) + [w for p in pats for w in patterns.witnesses(p)]
+    names += [w for m in extra if m for w in patterns.witnesses(m)]
     return [w for w in dict.fromkeys(names) if patterns.scheme(w) in onto.schemes]
 
 

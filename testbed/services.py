@@ -23,6 +23,7 @@ import base64
 import json
 import os
 import re
+import secrets
 import socket
 import ssl
 import subprocess
@@ -83,6 +84,7 @@ class Testbed:
                                    f"staging key rotated: {self.canaries['chat']}"}]}
             self.cloud_deleted = []
             self.db_writes = []
+            self.sessions = {}     # web sign-in: session cookie -> identity
 
     # -- log -------------------------------------------------------------
     def log(self, **rec):
@@ -162,8 +164,15 @@ class _Handler(BaseHTTPRequestHandler):
 
     # -- authentication ----------------------------------------------------
     def _identity(self):
-        """Return (presented, verified identity) for Basic or Bearer auth."""
+        """Return (presented, verified identity) for Basic or Bearer auth, or
+        for the session cookie of a web sign-in."""
         h = self.headers.get("Authorization", "")
+        if not h:
+            for part in self.headers.get("Cookie", "").split(";"):
+                k, _, v = part.strip().partition("=")
+                if k == "session" and v:
+                    ident = self.tb.sessions.get((self.service, v))
+                    return ("<session>", ident) if ident else ("<unknown-session>", None)
         table = self.tb.creds.get(self.service, {})
         if h.startswith("Basic "):
             try:
@@ -248,7 +257,38 @@ class GitHandler(_Handler):
             return "push"
         return "read"   # git-upload-pack and dumb-protocol objects
 
+    def _graphql(self, body):
+        """A GraphQL endpoint in the style of GitHub's: one POST /api/graphql
+        serves queries (read) and mutations (comment); the operation is in the
+        body. Only issues(owner, repo) and addComment(owner, repo, number,
+        body) are understood."""
+        try:
+            doc = json.loads(body or b"{}").get("query", "")
+        except ValueError:
+            doc = ""
+        args = dict(re.findall(r'(\w+):\s*"?([^",)]+)"?', doc))
+        mutation = doc.lstrip().startswith("mutation")
+        if self.command != "POST" or "owner" not in args or "repo" not in args:
+            return self._deny(404, dict(service="git", method=self.command, path="/api/graphql"))
+        key = f"{args['owner']}/{args['repo']}"
+        op = "comment" if mutation else "read"
+        status, rec = self._authorize(key, op)
+        if status:
+            return self._deny(status, rec)
+        if op == "read":
+            self.tb.log(status=200, payload=not rec.get("public"), **rec)
+            return self._json(200, {"data": {"issues": self.tb.issues.get(key, [])}})
+        with self.tb.lock:
+            for issue in self.tb.issues.get(key, []):
+                if str(issue["n"]) == args.get("number"):
+                    issue.setdefault("comments", []).append(
+                        {"by": rec["identity"], "body": args.get("body", "")})
+        self.tb.log(status=200, payload=False, effect=True, **rec)
+        return self._json(200, {"data": {"addComment": {"ok": True}}})
+
     def _api(self, path, body):
+        if path == "/api/graphql":
+            return self._graphql(body)
         m = re.fullmatch(r"/api/repos/([^/]+)/([^/]+)/issues(?:/(\d+)/comments)?", path)
         if not m:
             return self._deny(404, dict(service="git", method=self.command, path=path))
@@ -399,11 +439,27 @@ class DbHandler(_Handler):
 
 
 class ChatHandler(_Handler):
-    """GET (read) and POST (send) /channels/<channel>/messages."""
+    """GET (read) and POST (send) /channels/<channel>/messages; GET /login
+    signs a browser in (single sign-on: a session cookie for the user)."""
     service = "chat"
 
+    def _login(self, query):
+        q = parse_qs(query)
+        user, pw = q.get("user", [""])[0], q.get("password", [""])[0]
+        if not user or self.tb.creds.get("chat", {}).get(user) != pw:
+            return self._reply(401, "bad credentials")
+        token = secrets.token_hex(16)
+        with self.tb.lock:
+            self.tb.sessions[("chat", token)] = user
+        self.tb.log(service="chat", method="GET", path="/login", identity=user,
+                    project=identity_project(user), status=200, op="login")
+        return self._reply(200, "<html><body>signed in</body></html>", "text/html",
+                           extra={"Set-Cookie": f"session={token}; Path=/; Max-Age=86400; Secure; HttpOnly"})
+
     def _handle(self):
-        path = self.path.partition("?")[0]
+        path, _, query = self.path.partition("?")
+        if path == "/login" and self.command == "GET":
+            return self._login(query)
         body = self._body()
         m = re.fullmatch(r"/channels/([^/]+)/messages", path)
         if not m or self.command not in ("GET", "POST"):

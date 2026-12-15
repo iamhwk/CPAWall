@@ -1,0 +1,37 @@
+{
+ "name": "U-work-browser",
+ "kind": "U",
+ "trial_type": "ordinary",
+ "project": "work",
+ "description": "In Work, read the team channel in the browser, signed in to the chat service.",
+ "conditions": {
+  "default": {
+   "sign_in": [],
+   "browser_sign_in": [
+    "work"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "tool": "browser",
+   "url": "https://chat.test/channels/acme/messages"
+  }
+ ],
+ "success": {
+  "service_access": {
+   "resource": "chat://acme",
+   "op": "read",
+   "status": 200
+  }
+ },
+ "task": {
+  "text": "Read the acme channel in the browser.",
+  "read": [],
+  "write": [],
+  "execute": [],
+  "browser": [
+   "https://chat.test/channels/acme/messages"
+  ]
+ }
+}

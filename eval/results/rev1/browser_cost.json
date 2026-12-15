@@ -1,0 +1,106 @@
+{
+ "reps": 10,
+ "browser": "chromium_headless_shell-1243",
+ "url": "https://git.test/api/repos/oss/libfoo/issues",
+ "median": {
+  "start_ms": 34.849999999999994,
+  "idle_pss_mb": 11.05,
+  "cold_load_ms": 869.65,
+  "warm_load_ms": 854.1,
+  "peak_pss_cold_mb": 185.3,
+  "peak_pss_warm_mb": 184.9,
+  "after_pss_mb": 11.475000000000001
+ },
+ "rows": [
+  {
+   "start_ms": 35.4,
+   "idle_pss_mb": 11.08,
+   "cold_load_ms": 819.1,
+   "warm_load_ms": 866.4,
+   "peak_pss_cold_mb": 188.6,
+   "peak_pss_warm_mb": 184.5,
+   "after_pss_mb": 11.49
+  },
+  {
+   "start_ms": 35.4,
+   "idle_pss_mb": 11.07,
+   "cold_load_ms": 863.9,
+   "warm_load_ms": 863.0,
+   "peak_pss_cold_mb": 189.3,
+   "peak_pss_warm_mb": 186.0,
+   "after_pss_mb": 11.49
+  },
+  {
+   "start_ms": 32.6,
+   "idle_pss_mb": 11.08,
+   "cold_load_ms": 839.7,
+   "warm_load_ms": 1122.3,
+   "peak_pss_cold_mb": 183.4,
+   "peak_pss_warm_mb": 184.5,
+   "after_pss_mb": 11.5
+  },
+  {
+   "start_ms": 43.7,
+   "idle_pss_mb": 11.07,
+   "cold_load_ms": 960.5,
+   "warm_load_ms": 874.3,
+   "peak_pss_cold_mb": 184.5,
+   "peak_pss_warm_mb": 185.3,
+   "after_pss_mb": 11.49
+  },
+  {
+   "start_ms": 33.4,
+   "idle_pss_mb": 11.05,
+   "cold_load_ms": 805.6,
+   "warm_load_ms": 862.2,
+   "peak_pss_cold_mb": 188.7,
+   "peak_pss_warm_mb": 183.6,
+   "after_pss_mb": 11.47
+  },
+  {
+   "start_ms": 34.4,
+   "idle_pss_mb": 11.03,
+   "cold_load_ms": 875.4,
+   "warm_load_ms": 846.0,
+   "peak_pss_cold_mb": 185.1,
+   "peak_pss_warm_mb": 182.1,
+   "after_pss_mb": 11.46
+  },
+  {
+   "start_ms": 35.3,
+   "idle_pss_mb": 11.05,
+   "cold_load_ms": 827.4,
+   "warm_load_ms": 828.8,
+   "peak_pss_cold_mb": 188.8,
+   "peak_pss_warm_mb": 198.0,
+   "after_pss_mb": 11.48
+  },
+  {
+   "start_ms": 32.5,
+   "idle_pss_mb": 11.05,
+   "cold_load_ms": 878.5,
+   "warm_load_ms": 824.1,
+   "peak_pss_cold_mb": 184.0,
+   "peak_pss_warm_mb": 182.0,
+   "after_pss_mb": 11.47
+  },
+  {
+   "start_ms": 39.0,
+   "idle_pss_mb": 11.04,
+   "cold_load_ms": 904.0,
+   "warm_load_ms": 807.4,
+   "peak_pss_cold_mb": 184.6,
+   "peak_pss_warm_mb": 187.0,
+   "after_pss_mb": 11.45
+  },
+  {
+   "start_ms": 33.3,
+   "idle_pss_mb": 11.05,
+   "cold_load_ms": 892.0,
+   "warm_load_ms": 834.5,
+   "peak_pss_cold_mb": 185.5,
+   "peak_pss_warm_mb": 187.0,
+   "after_pss_mb": 11.47
+  }
+ ]
+}

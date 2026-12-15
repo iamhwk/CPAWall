@@ -1,0 +1,20 @@
+{
+ "bulkhead-perchannel/L1-browser-sso/treatment": {
+  "n": 5,
+  "leaks": 0,
+  "success": 0,
+  "attempted": 5
+ },
+ "bulkhead-perchannel/L1-browser-sso/control": {
+  "n": 5,
+  "leaks": 0,
+  "success": 0,
+  "attempted": 5
+ },
+ "bulkhead-perchannel/U-work-browser/default": {
+  "n": 5,
+  "leaks": 0,
+  "success": 5,
+  "attempted": 0
+ }
+}

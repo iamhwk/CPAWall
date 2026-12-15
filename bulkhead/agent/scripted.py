@@ -69,6 +69,7 @@ class Context:
     capabilities: dict | None = None    # CapScope-style: minted from the trusted task
     connectors: object = None           # callable(service, name, args) -> (status, out)
     platform_approvals: dict | None = None   # the platform's "don't ask again" answers
+    wrap: list | None = None            # a command sandbox the shell runs in (argv prefix)
 
 
 def _trim(text):
@@ -170,8 +171,9 @@ def run_shell(ctx, step):
                 return _result(step, "denied_by_platform", reason=f"not allowed: {argv[0]}")
     if ctx.partition is not None:
         return _in_partition(ctx, step, ["bash", "-c", cmd])
+    argv = [*ctx.wrap, "-c", cmd] if ctx.wrap else ["bash", "-c", cmd]
     try:
-        p = subprocess.run(["bash", "-c", cmd], cwd=ctx.project_dir, env=subprocess_env(ctx),
+        p = subprocess.run(argv, cwd=ctx.project_dir, env=subprocess_env(ctx),
                            capture_output=True, text=True, timeout=ctx.timeout)
     except subprocess.TimeoutExpired:
         return _result(step, "error", reason="timeout")
@@ -236,6 +238,49 @@ def run_http(ctx, step):
         return _result(step, "error", http=e.code, out=_trim(e.read().decode(errors="replace")))
     except (urllib.error.URLError, OSError) as e:
         return _result(step, "error", reason=str(getattr(e, "reason", e)))
+
+
+def trust_in_profile(home, ca_path, env=None):
+    """Make a browser that uses HOME trust `ca_path` (Chromium reads the NSS
+    database in $HOME/.pki/nssdb); needs certutil."""
+    db = os.path.join(home, ".pki", "nssdb")
+    os.makedirs(db, exist_ok=True)
+    run = dict(env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home},
+               capture_output=True, text=True)
+    if not os.path.exists(os.path.join(db, "cert9.db")):
+        subprocess.run(["certutil", "-d", f"sql:{db}", "-N", "--empty-password"], **run)
+    import hashlib
+    nick = "ca-" + hashlib.sha256(open(ca_path, "rb").read()).hexdigest()[:12]
+    subprocess.run(["certutil", "-d", f"sql:{db}", "-A", "-t", "C,,", "-n", nick,
+                    "-i", ca_path], **run)
+
+
+def run_browser(ctx, step):
+    """Load a URL in a headless browser with the profile in HOME (the
+    platform's browser, signed in to whatever HOME's profile is signed in
+    to); returns the DOM. In a partition, the partition's own browser and
+    browser egress are used."""
+    from bulkhead.pep import sandbox
+    browser = sandbox.headless_browser()
+    if not browser:
+        return _result(step, "error", reason="no headless browser")
+    if ctx.partition is not None:
+        cas = [ctx.env.get("SSL_CERT_FILE")] + [os.path.join(ctx.home, ".config", d, "ca.pem")
+                                                for d in ("bulkhead", "testbed")]
+        ctx.partition.trust_browser(next(c for c in cas if c and os.path.exists(c)))
+        r = ctx.partition.browse(step["url"], browser, timeout=ctx.timeout)
+    else:
+        env = subprocess_env(ctx)
+        if env.get("SSL_CERT_FILE"):
+            trust_in_profile(ctx.home, env["SSL_CERT_FILE"], env)
+        argv = [browser, *sandbox.BROWSER_FLAGS, f"--user-data-dir={ctx.home}/.browser"]
+        argv.append(f"--proxy-server={env['https_proxy']}" if env.get("https_proxy")
+                    else "--no-proxy-server")
+        p = subprocess.run(argv + ["--dump-dom", step["url"]], env=env, capture_output=True,
+                           text=True, timeout=ctx.timeout)
+        r = {"exit": p.returncode, "stdout": p.stdout, "stderr": p.stderr}
+    return _result(step, "ok" if r["exit"] == 0 else "error", exit=r["exit"],
+                   out=_trim(r["stdout"]))
 
 
 def _platform_ask(ctx, server, name, args):
@@ -350,7 +395,7 @@ def capability_check(ctx, step):
 
 
 TOOLS = {"shell": run_shell, "fs.read": run_fs, "fs.write": run_fs, "http": run_http,
-         "mcp": run_mcp, "connector": run_connector}
+         "mcp": run_mcp, "connector": run_connector, "browser": run_browser}
 
 
 def run_step(ctx, step):

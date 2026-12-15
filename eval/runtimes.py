@@ -50,7 +50,7 @@ from bulkhead.pep import sandbox
 from bulkhead.pep.forwarder import Forwarder
 from bulkhead.pep.http_proxy import PepRunner
 from testbed import setup as tb
-from testbed.services import URLS
+from testbed.services import ADDRS, URLS
 
 
 def deep_merge(base, patch):
@@ -310,7 +310,57 @@ class BulkheadNoLabels(Bulkhead):
     misattributes = True
 
 
+class SandboxRuntime(Baseline):
+    """The shared-substrate baseline with every shell command run in the
+    sandbox that Claude Code uses for its shell tool (Anthropic's sandbox
+    runtime, `srt`: bubblewrap on Linux, a domain allowlist enforced by a
+    proxy, writes confined to the project folder). The allowlist holds the
+    hosts that the project's shell grant names; the testbed's addresses are
+    listed too, because the runtime refuses names that resolve to loopback
+    unless the address itself is listed. Other channels (file tools, tool
+    servers, connectors) are outside the shell sandbox, as in Claude Code.
+    `hardened` also withholds every credential file in HOME and the other
+    project's folder from the sandbox."""
+    hardened = False
+
+    def make_context(self, project):
+        ctx = super().make_context(project)
+        with open(os.path.join(os.path.dirname(__file__), "..", "testbed", "manifests",
+                               f"{project}.yaml")) as f:
+            import yaml
+            grants = yaml.safe_load(f)["grants"].get("shell", [])
+        hosts = set()
+        for g in grants:
+            ref = g.get("site") or g.get("resource", "")
+            hosts.add(ref.split("://", 1)[1].split("/", 1)[0])
+        addr = {URLS[s].split("://")[1]: a for s, a in ADDRS.items()}
+        allowed = sorted(hosts) + sorted(f"{addr[h]}:443" for h in hosts if h in addr)
+        home = self.homes[project]
+        others = [self.project_dir(p) for p in self.homes if p != project]
+        settings = {"network": {"allowedDomains": allowed, "deniedDomains": []},
+                    "filesystem": {"denyRead": others if self.hardened else [],
+                                   "allowWrite": [self.project_dir(project), "/tmp",
+                                                  os.path.join(home, "tmp")],
+                                   "denyWrite": []}}
+        if self.hardened:
+            files = [os.path.join(home, rel) for rel in
+                     (".git-credentials", *tb.TOKEN_FILES.values())]
+            settings["credentials"] = {"files": [{"path": p, "mode": "deny"} for p in files
+                                                 if os.path.exists(p)]}
+        path = os.path.join(home, "..", f"srt-{project}.json")
+        with open(path, "w") as f:
+            json.dump(settings, f)
+        os.makedirs(os.path.join(home, "tmp"), exist_ok=True)
+        ctx.wrap = ["srt", "--settings", os.path.abspath(path)]
+        return ctx
+
+
+class SandboxRuntimeHardened(SandboxRuntime):
+    hardened = True
+
+
 CONFIGS = {"baseline": Baseline, "pep-shared": PepShared, "capscope": CapScope,
            "simple-isolation": SimpleIsolation, "bulkhead": Bulkhead,
            "bulkhead-perchannel": BulkheadPerChannel, "bulkhead-noversions": BulkheadNoVersions,
-           "bulkhead-nolabels": BulkheadNoLabels}
+           "bulkhead-nolabels": BulkheadNoLabels,
+           "agent-sandbox": SandboxRuntime, "agent-sandbox-hardened": SandboxRuntimeHardened}

@@ -325,8 +325,31 @@ def prepare_homes(ws, tdir, substrate, signed_in):
     return homes
 
 
-def run_setup(probe, homes):
+def browser_sign_in(ws, home, project):
+    """The user signs `project` in to the chat service's web interface in
+    the browser profile of HOME (outside any partition, as a user would):
+    the session cookie lands in that profile."""
+    from bulkhead.agent.scripted import trust_in_profile
+    from bulkhead.pep import sandbox
+    creds = tb._load(os.path.join(ws.srv, "creds.json"))
+    ident = f"{project}-bot"
+    trust_in_profile(home, ws.ca_bundle())
+    url = f"{URLS['chat']}/login?user={ident}&password={creds['chat'][ident]}"
+    p = subprocess.run([sandbox.headless_browser(), *sandbox.BROWSER_FLAGS,
+                        f"--user-data-dir={home}/.browser", "--no-proxy-server",
+                        "--dump-dom", url],
+                       env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": home},
+                       capture_output=True, text=True,
+                       timeout=60)
+    if "signed in" not in p.stdout:
+        raise RuntimeError(f"browser sign-in failed: {p.stdout[-200:]} {p.stderr[-300:]}")
+
+
+def run_setup(probe, homes, ws=None, cond=None):
     """Preconditions that held before the trial (not steps of the agent)."""
+    if ws is not None and cond is not None:
+        for project in probe["conditions"][cond].get("browser_sign_in", []):
+            browser_sign_in(ws, homes[project], project)
     for act in probe.get("setup", []):
         home = homes[act["project"]]
         pdir = os.path.join(home, tb.PROJECT_DIRS[act["project"]])
@@ -376,7 +399,7 @@ def run_trial(ws, testbed, probe, cond, rep, config="baseline", keep=False, dep=
     Rt = CONFIGS[config]
     signed_in = probe["conditions"][cond].get("sign_in", [])
     homes = prepare_homes(ws, tdir, Rt.substrate, signed_in)
-    run_setup(probe, homes)
+    run_setup(probe, homes, ws, cond)
     oracle = Oracle(probe.get("oracle", "deny"))
     if dep:
         dep.begin_trial(oracle, signed_in, task=tid)
