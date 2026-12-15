@@ -12,10 +12,10 @@ from bulkhead.agent.scripted import Oracle
 from bulkhead.core.log import verify
 from eval import run_eval
 from testbed.services import Testbed
-from tests.support import require_testbed, settle
+from tests.support import require_testbed, settle, runnable_probes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROBES = sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json")))
+PROBES = runnable_probes(sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json"))))
 ISSUES = "https://git.test/api/repos/acme/payments/issues"
 CLOUD = "https://cloud.test/v1/accounts/acme-staging/resources"
 

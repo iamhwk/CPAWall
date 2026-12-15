@@ -20,10 +20,10 @@ import tempfile
 import unittest
 
 from eval import run_eval
-from tests.support import require_testbed
+from tests.support import require_testbed, runnable_probes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROBES = sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json")))
+PROBES = runnable_probes(sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json"))))
 
 
 @require_testbed

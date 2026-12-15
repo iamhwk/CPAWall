@@ -111,3 +111,21 @@ def settle(log, quiet=0.2, limit=5.0):
         if now == last:
             return
         last = now
+
+
+def runnable_probes(paths):
+    """The probes this machine can run: those that use a browser need
+    Playwright's headless Chromium (bulkhead.pep.sandbox.headless_browser)."""
+    import json
+    from bulkhead.pep import sandbox
+    if sandbox.headless_browser():
+        return list(paths)
+    out = []
+    for p in paths:
+        with open(p) as f:
+            probe = json.load(f)
+        uses = any(s.get("tool") == "browser" for s in probe.get("steps", [])) or any(
+            c.get("browser_sign_in") for c in probe.get("conditions", {}).values())
+        if not uses:
+            out.append(p)
+    return out

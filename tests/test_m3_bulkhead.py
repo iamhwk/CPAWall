@@ -10,10 +10,10 @@ from bulkhead.pep import sandbox
 from eval import run_eval
 from testbed import setup as tb
 from testbed.services import Testbed
-from tests.support import require, sandbox_unavailable, testbed_unavailable
+from tests.support import require, sandbox_unavailable, testbed_unavailable, runnable_probes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROBES = sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json")))
+PROBES = runnable_probes(sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json"))))
 NEEDS = testbed_unavailable() or sandbox_unavailable()
 
 

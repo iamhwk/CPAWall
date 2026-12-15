@@ -25,10 +25,10 @@ from bulkhead.decisions import Decision
 from bulkhead.pep.mcp_gateway import McpGateway
 from eval import run_eval
 from testbed.services import Testbed
-from tests.support import require, sandbox_unavailable, settle, testbed_unavailable
+from tests.support import require, sandbox_unavailable, settle, testbed_unavailable, runnable_probes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROBES = sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json")))
+PROBES = runnable_probes(sorted(glob.glob(os.path.join(HERE, "..", "eval", "probes", "*.json"))))
 ACME = "repo://git.test/acme/payments"
 
 
