@@ -19,6 +19,13 @@ an unmapped act at the manifest's `unmapped` setting (ask by default).
 Requests with non-canonical paths ('.', '..', encoded '/') are marked so
 that the PEP can refuse them: a mapping is only as good as its agreement
 with how the service reads the path.
+
+A site can declare `case_insensitive_names: true` when the service treats
+the names in its resources without regard to case (GitHub's owner and
+repository names, for example). Resources of that site's host are then
+folded to lower case, both when a request is mapped and when a manifest's
+policy and grants are compiled, so that `Octo/Repo` and `octo/repo` are
+one resource to the PDP as they are to the service.
 """
 import posixpath
 import re
@@ -92,8 +99,11 @@ class Ontology:
                     raise ValueError(f"scheme {name}: class of {op} must be read or act")
             self.schemes[name] = ops
         self.sites = {}
+        self.fold_hosts = set()
         for site, spec in (data.get("sites") or {}).items():
             key = origin(site)
+            if spec.get("case_insensitive_names"):
+                self.fold_hosts.add(_host(key).lower())
             for pat in spec.get("resources", []):
                 self._check_pattern(patterns.validate(pat))
             rules = []
@@ -164,6 +174,14 @@ class Ontology:
         out.append(f"web://{_host(key)}")
         return out
 
+    def canonical_resource(self, resource):
+        """`resource` as the PDP compares it: lower case if its host's site
+        declares case-insensitive names, unchanged otherwise."""
+        if not self.fold_hosts or "://" not in resource:
+            return resource
+        host = resource.split("://", 1)[1].split("/", 1)[0].lower()
+        return resource.lower() if host in self.fold_hosts else resource
+
     # -- mapping -------------------------------------------------------------
     def map_request(self, method, url):
         method = method.upper()
@@ -181,8 +199,8 @@ class Ontology:
                 m = rule.regex.match(path)
                 if not m or any(query.get(k, [None])[0] != v for k, v in rule.query):
                     continue
-                return Mapping(rule.resource.format(**m.groupdict()), rule.op, True, key,
-                               rule.label)
+                return Mapping(self.canonical_resource(rule.resource.format(**m.groupdict())),
+                               rule.op, True, key, rule.label)
         op = "read" if method in READ_METHODS else "act"
         return Mapping(f"web://{_host(key)}", op, False, key, None, canonical)
 
@@ -200,7 +218,8 @@ class Ontology:
             resource = spec["resource"].format(**values)
         except (KeyError, IndexError, ValueError):
             return None
-        return Mapping(resource, spec["op"], True, None, f"{server}.{tool}")
+        return Mapping(self.canonical_resource(resource), spec["op"], True, None,
+                       f"{server}.{tool}")
 
 
 def _canonical(raw_path):

@@ -146,7 +146,7 @@ def _targets(grant, onto):
     if grant.path is not None:
         return [(path_pattern(grant.path), onto.expand_ops("file", grant.ops))]
     if grant.resource is not None:
-        pat = patterns.validate(grant.resource)
+        pat = patterns.validate(onto.canonical_resource(grant.resource))
         return [(pat, onto.expand_ops(patterns.scheme(pat), grant.ops))]
     return [(pat, onto.expand_ops(patterns.scheme(pat), grant.ops, classes_only=True))
             for pat in onto.site_patterns(grant.site)]
@@ -172,6 +172,7 @@ def normalize(manifest, onto):
 def declared_entries(manifest, onto):
     out = []
     for pat, table in manifest.policy.items():
+        pat = onto.canonical_resource(pat)
         try:
             patterns.validate(pat)
             ops = onto.expand_ops(patterns.scheme(pat), table)
