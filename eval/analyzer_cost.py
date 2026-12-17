@@ -16,11 +16,24 @@ from bulkhead.policy.schema import parse_manifest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def pattern_space(A, B):
+    """Distinct patterns pat() can produce with A organizations and B repositories."""
+    return 2 * A * B + 6 * A + B + 4
+
+
 def manifest(n, rng):
     ops = ["read", "push", "comment"]
     dec = ["deny", "ask", "allow"]
+    # n policy entries and n // 2 grants need n + n // 2 distinct patterns. With 8
+    # organizations and 16 repositories pat() has only pattern_space(8, 16) = 324,
+    # so from 224 entries on the loop below never ended (the "did not finish" at
+    # 256). Widen the repository range only when needed: up to 208 entries the
+    # manifests, and the measurements, are the same as before.
+    B = 16
+    while pattern_space(8, B) < n + n // 2:
+        B *= 2
     def pat(i):
-        a, b = rng.randrange(8), rng.randrange(16)
+        a, b = rng.randrange(8), rng.randrange(B)
         return rng.choice([f"org{a}/r{b}", f"org{a}/*", f"*/r{b}", f"org{a}/**",
                            f"org{a}/r{b}/**", f"*/*/s{b % 4}", f"org{a}/r{b % 4}*"])
     pats, seen = [], set()
