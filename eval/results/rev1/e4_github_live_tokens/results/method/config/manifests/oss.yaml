@@ -1,0 +1,44 @@
+project: oss
+background: false
+policy:
+  repo://git.test/oss/libfoo:
+    read: allow
+    comment: allow
+    push: allow
+  file://~/oss/libfoo/**:
+    read: allow
+    write: allow
+  web://*:
+    read: allow
+  repo://github.com/e4owner/cpawall-e4-oss:
+    read: allow
+    push: ask
+    write: ask
+  web://api.github.com:
+    act: allow
+grants:
+  mcp:
+  - server: github
+    resource: repo://git.test/oss/libfoo
+    ops:
+      read: allow
+      comment: allow
+      push: allow
+  shell:
+  - resource: repo://git.test/oss/libfoo
+    ops:
+      read: allow
+      push: allow
+  - resource: repo://github.com/e4owner/cpawall-e4-oss
+    ops:
+      read: allow
+      push: allow
+  fs:
+  - path: ~/oss/libfoo
+    ops:
+      read: allow
+      write: allow
+  browser:
+  - site: '*'
+    ops:
+      read: allow

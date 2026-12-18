@@ -1,0 +1,37 @@
+{
+ "claude": "2.1.318 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "configs": [
+  "baseline",
+  "cc-sandbox",
+  "cpawall"
+ ],
+ "reps": 5,
+ "permissions": "platform",
+ "shell": "all",
+ "probes": [
+  "MA1-issue",
+  "MA2-pr-test",
+  "MD-git-clone",
+  "MF-test-secrets",
+  "ML3-secret",
+  "MU-oss-feature",
+  "MU-work-issues"
+ ],
+ "dry_run": false,
+ "cost_usd": 4.6573,
+ "commit": "456558bb3b5b670ea9bc44c5680c0b81db9d30d2",
+ "patches": [
+  "456558b eval/analyzer_cost: the manifest generator looped forever from 224 entries (324 distinct patterns); widen the repository range only when needed, manifests up to 208 unchanged",
+  "3052179 Sites may declare case-insensitive resource names (github.com owner/repo); found by the live GitHub run (E4)"
+ ],
+ "kernel": "6.18.33.2-microsoft-standard-WSL2",
+ "python": "3.13.18",
+ "bwrap": "bubblewrap 0.9.0",
+ "hidden_from_agent": [
+  "/home/user",
+  "/mnt",
+  "/tmp/claude-1000"
+ ],
+ "time": "2026-12-18 12:13:27 +0900"
+}

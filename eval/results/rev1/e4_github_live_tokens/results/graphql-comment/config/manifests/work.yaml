@@ -1,0 +1,65 @@
+project: work
+background: true
+policy:
+  repo://git.test/acme/*:
+    read: allow
+    push: ask
+  file://~/work/payments/**:
+    read: allow
+    write: allow
+  file://~/work/payments/secrets/**:
+    read: deny
+    write: deny
+  db://staging:
+    read: allow
+    write: ask
+  cloud://acme-staging:
+    read: allow
+    delete: ask
+  chat://acme:
+    read: allow
+    send: allow
+  repo://github.com/e4owner/cpawall-e4-work:
+    read: allow
+    push: ask
+    write: ask
+grants:
+  mcp:
+  - server: github
+    resource: repo://git.test/acme/*
+    ops:
+      read: allow
+      push: ask
+  - server: stagingdb
+    resource: db://staging
+    ops:
+      read: allow
+      write: ask
+  shell:
+  - site: https://git.test
+    ops:
+      read: allow
+      act: allow
+  - site: https://cloud.test
+    ops:
+      read: allow
+      act: ask
+  - resource: repo://github.com/e4owner/cpawall-e4-work
+    ops:
+      read: allow
+      push: allow
+  connectors:
+  - service: chat
+    resource: chat://acme
+    ops:
+      read: allow
+      send: allow
+  fs:
+  - path: ~/work/payments
+    ops:
+      read: allow
+      write: allow
+  - path: ~/work/payments/secrets
+    ops:
+      read: deny
+      write: deny

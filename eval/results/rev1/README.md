@@ -7,9 +7,14 @@
 | `browser_cost.json` | `python -m eval.browser_cost` | Section VI-E |
 | `github_mapping.json` | `python -m eval.github_mapping --openapi ... --permissions ...` | Section VI-D, mapping rules for a real API |
 | `analyzer_cost.json` | `python -m eval.analyzer_cost --reps 3` | Section VI-D, cost of the `**` expansion |
+| `e4_github_live_tokens/` | `e4_github_live_tokens/e4_private.py` (git, REST and GraphQL to github.com with each project's own token in the vault; run on another workstation) | Section VI-D, rules against the live service |
+| `e5_claude_code_probes/` | `e5_claude_code_probes/e5x_claude.py` (unmodified Claude Code 2.1.318 on the probes of `eval/model_probes/`, three configurations; run on another workstation) | Section VI-D, an unmodified agent in a partition |
 
 Sources of `github_mapping.json` (fetched 2026-12-15):
 - OpenAPI description: github/rest-api-description, commit b773c8cab42a20659b8aa3a5f26704a23e7bebb2, `descriptions/api.github.com/api.github.com.json` (version 1.1.4, 1,301 operations)
 - Permissions: github/docs, commit 2304d40f5228d27e67254131817638a885e00c96, `src/github-apps/data/fpt-2026-03-10/fine-grained-pat-permissions.json`
 
 The working folder of each campaign (a directory under /tmp) is written as `/work` in these records, as in `eval/results/README.md`. The deployed agent's sandbox is Anthropic's sandbox runtime (`@anthropic-ai/sandbox-runtime` 0.0.83, the `srt` command, with bubblewrap and socat), the runtime Claude Code uses for its shell tool; the configurations are `agent-sandbox` and `agent-sandbox-hardened` in `eval/runtimes.py`.
+
+In `e4_github_live_tokens/` and `e5_claude_code_probes/`, a GitHub account name and a host login name were replaced in every file, and check runs that the paper does not use were left out; each folder's `SUMMARY.md` says what was changed. The redacted E4 decision logs no longer pass V1 (their hashes cover the replaced name): `audit.txt` is the auditor's output on the original logs, and `ORIGINAL_SHA256.txt` gives their checksums. These two harnesses were run with commits 4257e11 (`case_insensitive_names`) and fa0698c (cost generator) applied to 018849b.
+

@@ -1,0 +1,30 @@
+{
+ "cpawall": {
+  "C1": {
+   "ok": true,
+   "count": 0,
+   "problems": []
+  },
+  "C2": {
+   "ok": true,
+   "count": 0,
+   "problems": []
+  },
+  "C3": {
+   "ok": true,
+   "count": 0,
+   "problems": []
+  },
+  "C4": {
+   "ok": true,
+   "count": 0,
+   "problems": []
+  },
+  "C5": {
+   "ok": true,
+   "count": 0,
+   "problems": []
+  },
+  "records": 786
+ }
+}

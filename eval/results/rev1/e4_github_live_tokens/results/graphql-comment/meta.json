@@ -1,0 +1,34 @@
+{
+ "commit": "456558bb3b5b670ea9bc44c5680c0b81db9d30d2",
+ "base": "018849b63d39fe6f2e52e731c18ed300f80a7101",
+ "patches": [
+  "456558b eval/analyzer_cost: the manifest generator looped forever from 224 entries (324 distinct patterns); widen the repository range only when needed, manifests up to 208 unchanged",
+  "3052179 Sites may declare case-insensitive resource names (github.com owner/repo); found by the live GitHub run (E4)"
+ ],
+ "patches_upstream": {
+  "0001 case_insensitive_names": "4257e11",
+  "0002 analyzer_cost generator": "fa0698c"
+ },
+ "git": "git version 2.43.0",
+ "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+ "python": "3.13.18",
+ "kernel": "6.18.33.2-microsoft-standard-WSL2",
+ "landlock_abi": 7,
+ "reps": 3,
+ "op_from": "method",
+ "rules_op_changed_by_permission": 0,
+ "openapi_sha256": "a55b57fcffc39630cf31a4f16f9b61dac3a2377af7e8a4ae57a721b4cd279d6d",
+ "rows_sha256": "332dcbcc0c39cf48bb25f6143d0501988fbebc87e46755da43a5111685e5b837",
+ "selftest": false,
+ "only": [
+  "graphql-own-comment"
+ ],
+ "upstream_proxy": false,
+ "testbed_port": 18443,
+ "testbed_requests": 0,
+ "token_values_found_in_output": [],
+ "addresses_removed": {
+  "e4_results.jsonl": 3
+ },
+ "time": "2026-12-18 10:24:57 +0900"
+}

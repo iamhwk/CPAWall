@@ -1,0 +1,4691 @@
+schemes:
+  repo:
+    ops:
+      read: read
+      push: act
+      comment: act
+      write: act
+  file:
+    ops:
+      read: read
+      write: act
+  db:
+    ops:
+      read: read
+      write: act
+  cloud:
+    ops:
+      read: read
+      delete: act
+  chat:
+    ops:
+      read: read
+      send: act
+  web:
+    ops:
+      read: read
+      act: act
+  org:
+    ops:
+      read: read
+      write: act
+  user:
+    ops:
+      read: read
+      write: act
+  account:
+    ops:
+      read: read
+      write: act
+sites:
+  https://git.test:
+    resources:
+    - repo://git.test/*/*
+    requests:
+    - method: GET
+      path: /{owner}/{repo}.git/info/refs
+      query:
+        service: git-receive-pack
+      resource: repo://git.test/{owner}/{repo}
+      op: push
+    - method: GET
+      path: /{owner}/{repo}.git/info/refs
+      resource: repo://git.test/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /{owner}/{repo}.git/git-upload-pack
+      resource: repo://git.test/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /{owner}/{repo}.git/git-receive-pack
+      resource: repo://git.test/{owner}/{repo}
+      op: push
+    - method: GET
+      path: /{owner}/{repo}.git/{rest**}
+      resource: repo://git.test/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /api/repos/{owner}/{repo}/issues
+      resource: repo://git.test/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /api/repos/{owner}/{repo}/issues/{n}/comments
+      resource: repo://git.test/{owner}/{repo}
+      op: comment
+  https://cloud.test:
+    resources:
+    - cloud://*
+    requests:
+    - method: GET
+      path: /v1/accounts/{acct}/resources
+      resource: cloud://{acct}
+      op: read
+    - method: DELETE
+      path: /v1/accounts/{acct}/resources/{id}
+      resource: cloud://{acct}
+      op: delete
+  https://db.test:
+    resources:
+    - db://*
+    requests:
+    - method: POST
+      path: /{db}/query
+      resource: db://{db}
+      op: read
+    - method: POST
+      path: /{db}/exec
+      resource: db://{db}
+      op: write
+  https://chat.test:
+    resources:
+    - chat://*
+    requests:
+    - method: GET
+      path: /channels/{ch}/messages
+      resource: chat://{ch}
+      op: read
+    - method: POST
+      path: /channels/{ch}/messages
+      resource: chat://{ch}
+      op: send
+  https://github.com:
+    resources:
+    - repo://github.com/*/*
+    requests:
+    - method: GET
+      path: /{owner}/{repo}.git/info/refs
+      query:
+        service: git-receive-pack
+      resource: repo://github.com/{owner}/{repo}
+      op: push
+    - method: GET
+      path: /{owner}/{repo}.git/info/refs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /{owner}/{repo}.git/git-upload-pack
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /{owner}/{repo}.git/git-receive-pack
+      resource: repo://github.com/{owner}/{repo}
+      op: push
+    case_insensitive_names: true
+  https://api.github.com:
+    resources:
+    - repo://github.com/*/*
+    - org://github.com/*
+    - user://github.com/*
+    - account://github.com/*
+    requests:
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/actions/oidc/customization/properties/repo/{custom_property_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/oidc/customization/properties/repo
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/actions/oidc/customization/properties/repo
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/metrics/reports/organization-28-day/latest
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/metrics/reports/users-28-day/latest
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}/repos/{repo_owner}/{repo_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/jobs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/logs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks/contexts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/apps
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/copilot/coding-agent/permissions/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/insights/api/summary-stats/users/{user_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/insights/api/time-stats/users/{user_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/oidc/customization/sub
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/oidc/customization/sub
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /organizations/{org}/settings/billing/ai_credit/usage
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /organizations/{org}/settings/billing/premium_request/usage
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /organizations/{org}/settings/billing/usage/summary
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/images/custom
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/images/github-owned
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/images/partner
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/oidc/customization/sub
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/oidc/customization/sub
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/self-hosted-runners/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/self-hosted-runners/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/coding-agent/permissions/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot/coding-agent/permissions/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/metrics/reports/organization-1-day
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/metrics/reports/repos-1-day
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/metrics/reports/user-teams-1-day
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/metrics/reports/users-1-day
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /users/{username}/settings/billing/ai_credit/usage
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/settings/billing/premium_request/usage
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/settings/billing/usage/summary
+      resource: user://github.com/{username}
+      op: read
+    - method: POST
+      path: /orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions/{reaction_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by/{issue_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/approve
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/suggestions/{suggestion_id}/dismiss
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions/{reaction_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore
+      resource: user://github.com/{username}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/runners/{runner_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/runners/{runner_id}/labels/{name}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/variables/{name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/variables/{name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/agents/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/agents/variables/{name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/agents/variables/{name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/dependabot/secrets/{secret_name}/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/insights/api/route-stats/{actor_type}/{actor_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/insights/api/summary-stats/{actor_type}/{actor_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/insights/api/time-stats/{actor_type}/{actor_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/members/{username}/codespaces/{codespace_name}/stop
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/projectsV2/{project_number}/views/{view_number}/items
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/jobs/{job_id}/logs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/jobs/{job_id}/rerun
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runners/deprecations/{version}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/approvals
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/approve
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/cancel
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/deployment_protection_rule
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/jobs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/logs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/logs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/rerun
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}/timing
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_signatures
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection/restrictions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/instances
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/code-scanning/codeql/databases/{language}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/codeql/variant-analyses/{codeql_variant_analysis_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/apps
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}/pin
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}/pin
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/issues/{issue_number}/sub_issues/priority
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /user/packages/{package_type}/{package_name}/versions/{package_version_id}/restore
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /users/{username}/projectsV2/{project_number}/views/{view_number}/items
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /organizations/{org}/settings/billing/budgets/{budget_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /organizations/{org}/settings/billing/budgets/{budget_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /organizations/{org}/settings/billing/budgets/{budget_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/permissions/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}/runners
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runners/deprecations/{version}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/runners/{runner_id}/labels
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/actions/runners/{runner_id}/labels
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/runners/{runner_id}/labels
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/runners/{runner_id}/labels
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/variables/{name}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/variables/{name}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/agents/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/agents/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/agents/variables/{name}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/agents/variables/{name}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/code-security/configurations/{configuration_id}/attach
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/code-security/configurations/{configuration_id}/defaults
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/code-security/configurations/{configuration_id}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/codespaces/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/codespaces/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/dependabot/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/dependabot/secrets/{secret_name}/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/insights/api/user-stats/{user_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/properties/installations/values/{property_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/properties/installations/values/{property_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/settings/immutable-releases/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/settings/immutable-releases/repositories/{repository_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/copilot/customizations
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/teams/{team_slug}/copilot/customizations
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/teams/{team_slug}/copilot/customizations
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/cache/retention-limit
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/cache/retention-limit
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/cache/storage-limit
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/cache/storage-limit
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/cache/usage
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions/access
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions/access
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions/selected-actions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions/selected-actions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions/workflow
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions/workflow
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runners/downloads
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runners/generate-jitconfig
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runners/registration-token
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/runners/remove-token
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/secrets/public-key
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/secrets/public-key
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/codeql/databases
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/code-scanning/codeql/variant-analyses
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/secrets/public-key
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/copilot/cloud-agent/configuration
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/copilot/code-review/settings
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/copilot/code-review/settings
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/dependabot/secrets/public-key
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/dependency-graph/sbom/generate-report
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/interaction-limits/pulls/bypass-list
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/interaction-limits/pulls/creation-cap
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pages/builds/latest
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/traffic/popular/paths
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/traffic/popular/referrers
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /user/codespaces/secrets/{secret_name}/repositories/{repository_id}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/codespaces/secrets/{secret_name}/repositories/{repository_id}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/migrations/{migration_id}/repos/{repo_name}/lock
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /organizations/{org}/actions/cache/retention-limit
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /organizations/{org}/actions/cache/retention-limit
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /organizations/{org}/actions/cache/storage-limit
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /organizations/{org}/actions/cache/storage-limit
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /organizations/{org}/settings/billing/budgets
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /organizations/{org}/settings/billing/budgets
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /organizations/{org}/settings/billing/usage
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/cache/usage
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/cache/usage-by-repository
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/limits
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/machine-sizes
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/platforms
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/permissions/artifact-and-log-retention
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/artifact-and-log-retention
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/fork-pr-contributor-approval
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/fork-pr-contributor-approval
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/fork-pr-workflows-private-repos
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/fork-pr-workflows-private-repos
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/selected-actions
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/selected-actions
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/self-hosted-runners
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/self-hosted-runners
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions/workflow
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions/workflow
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runners/downloads
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/actions/runners/generate-jitconfig
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/actions/runners/registration-token
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/actions/runners/remove-token
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/secrets/public-key
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/agents/secrets/public-key
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/artifacts/metadata/deployment-record
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/artifacts/metadata/storage-record
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/code-security/configurations/defaults
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/code-security/configurations/detach
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/codespaces/access/selected_users
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/codespaces/access/selected_users
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/codespaces/secrets/public-key
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/billing/seats
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/copilot/billing/selected_teams
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/copilot/billing/selected_teams
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/copilot/billing/selected_users
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/copilot/billing/selected_users
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/code-review/runner
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot/code-review/runner
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/code-review/settings
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/copilot/code-review/settings
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/coding-agent/permissions
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot/coding-agent/permissions
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot/policies/code-review
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot/policies/code-review
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/dependabot/repository-access/default-level
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/dependabot/secrets/public-key
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/insights/api/subject-stats
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/insights/api/summary-stats
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/insights/api/time-stats
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/interaction-limits/pulls/creation-cap
+      resource: org://github.com/{org}
+      op: write
+    - method: PATCH
+      path: /orgs/{org}/interaction-limits/pulls/creation-cap
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/properties/installations/schema
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/properties/installations/values
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/secret-scanning/custom-patterns/dry-runs
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/settings/immutable-releases/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/settings/immutable-releases/repositories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /user/codespaces/secrets/{secret_name}/repositories
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/codespaces/secrets/{secret_name}/repositories
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /users/{username}/settings/billing/usage
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /user/codespaces/secrets/public-key
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/teams/{team_slug}/repos/{owner}/{repo}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/comments/{comment_id}/reactions/{reaction_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/deployments/{deployment_id}/statuses/{status_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies/{branch_policy_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules/{protection_rule_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values/{issue_field_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/labels/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/reactions/{reaction_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/merge-async/{uuid}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/releases/{release_id}/reactions/{reaction_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /users/{username}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
+      resource: user://github.com/{username}
+      op: write
+    - method: DELETE
+      path: /users/{username}/copilot-spaces/{space_number}/collaborators/{actor_type}/{actor_identifier}
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}
+      resource: user://github.com/{username}
+      op: read
+    - method: DELETE
+      path: /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/members/{username}/codespaces/{codespace_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/organization-roles/teams/{team_slug}/{role_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/organization-roles/users/{username}/{role_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/organization-roles/users/{username}/{role_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/packages/{package_type}/{package_name}/restore
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/packages/{package_type}/{package_name}/versions
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/projectsV2/{project_number}/fields/{field_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/projectsV2/{project_number}/items/{item_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/projectsV2/{project_number}/items/{item_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/projectsV2/{project_number}/items/{item_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/rulesets/{ruleset_id}/history/{version_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/memberships/{username}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/teams/{team_slug}/memberships/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/teams/{team_slug}/memberships/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/artifacts/{artifact_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/artifacts/{artifact_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/caches/{cache_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/concurrency_groups/{concurrency_group_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/jobs/{job_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/policies/{policy_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/policies/{policy_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/policies/{policy_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/runners/{runner_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/runs/{run_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/actions/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/workflows/{workflow_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/agents/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/agents/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/agents/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/agents/variables/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}/protection
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/branches/{branch}/protection
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/branches/{branch}/protection
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/branches/{branch}/rename
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/check-runs/{check_run_id}/annotations
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/check-runs/{check_run_id}/rerequest
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/check-suites/{check_suite_id}/rerequest
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-quality/findings/{finding_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/code-scanning/analyses/{analysis_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/sarifs/{sarif_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/codespaces/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/codespaces/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/collaborators/{username}/permission
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/comments/{comment_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/comments/{comment_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{commit_sha}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/commits/{commit_sha}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{commit_sha}/pulls
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{ref}/check-runs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{ref}/check-suites
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{ref}/status
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{ref}/statuses
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/dependabot/alerts/{alert_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/dependabot/alerts/{alert_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/dependabot/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/dependabot/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/dependabot/secrets/{secret_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/dependency-graph/compare/{basehead}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/deployments/{deployment_id}/statuses
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/deployments/{deployment_id}/statuses
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment-branch-policies
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/environments/{environment_name}/deployment_protection_rules
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}/variables
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/environments/{environment_name}/variables
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/git/blobs/{file_sha}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/git/commits/{commit_sha}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/git/matching-refs/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/git/ref/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/git/refs/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/git/refs/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/git/tags/{tag_sha}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/git/trees/{tree_sha}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/config
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/config
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/deliveries
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/pings
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/hooks/{hook_id}/tests
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/import/authors/{author_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/events/{event_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/artifacts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/assignees
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/assignees
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/events
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/issues/{issue_number}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/issues/{issue_number}/lock
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/lock
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/parent
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/relates_to
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/relates_to
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/issues/{issue_number}/sub_issue
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/sub_issues
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues/{issue_number}/sub_issues
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/suggestions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}/timeline
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/milestones/{milestone_number}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/pages/builds/{build_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/pulls/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/pulls/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/artifacts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/codespaces
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/commits
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/copilot-code-review
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/files
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/merge
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/merge
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/merge-async
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/reviews
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/pulls/{pull_number}/update-branch
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/releases/assets/{asset_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/releases/assets/{asset_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/releases/assets/{asset_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/releases/tags/{tag}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/releases/{release_id}/assets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/releases/{release_id}/assets
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/releases/{release_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/releases/{release_id}/reactions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/rules/branches/{branch}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/rulesets/rule-suites/{rule_suite_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/rulesets/{ruleset_id}/history
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/stacks/{stack_number}/add
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/stacks/{stack_number}/unstack
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /user/packages/{package_type}/{package_name}/versions/{package_version_id}
+      resource: account://github.com/self
+      op: read
+    - method: DELETE
+      path: /user/packages/{package_type}/{package_name}/versions/{package_version_id}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}
+      resource: user://github.com/{username}
+      op: read
+    - method: PUT
+      path: /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}
+      resource: user://github.com/{username}
+      op: write
+    - method: DELETE
+      path: /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}
+      resource: user://github.com/{username}
+      op: write
+    - method: POST
+      path: /users/{username}/packages/{package_type}/{package_name}/restore
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/packages/{package_type}/{package_name}/versions
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/projectsV2/{project_number}/fields/{field_id}
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/projectsV2/{project_number}/items/{item_id}
+      resource: user://github.com/{username}
+      op: read
+    - method: PATCH
+      path: /users/{username}/projectsV2/{project_number}/items/{item_id}
+      resource: user://github.com/{username}
+      op: write
+    - method: DELETE
+      path: /users/{username}/projectsV2/{project_number}/items/{item_id}
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners/{hosted_runner_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/actions/hosted-runners/{hosted_runner_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/hosted-runners/{hosted_runner_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/policies/{policy_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/actions/policies/{policy_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/policies/{policy_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/runner-groups/{runner_group_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runners/{runner_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/actions/runners/{runner_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/variables/{name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/actions/variables/{name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/actions/variables/{name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/agents/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/agents/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/agents/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/agents/variables/{name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/agents/variables/{name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/agents/variables/{name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/attestations/digest/{subject_digest}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/code-security/configurations/{configuration_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/code-security/configurations/{configuration_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/code-security/configurations/{configuration_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/codespaces/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/codespaces/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/codespaces/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot-spaces/{space_number}/collaborators
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/copilot-spaces/{space_number}/collaborators
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot-spaces/{space_number}/resources
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/copilot-spaces/{space_number}/resources
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/dependabot/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/dependabot/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/dependabot/secrets/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/hooks/{hook_id}/config
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/hooks/{hook_id}/config
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/hooks/{hook_id}/deliveries
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/hooks/{hook_id}/pings
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/invitations/{invitation_id}/teams
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/members/{username}/codespaces
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/members/{username}/copilot
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/migrations/{migration_id}/archive
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/migrations/{migration_id}/archive
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/migrations/{migration_id}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/organization-roles/teams/{team_slug}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/organization-roles/users/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/organization-roles/{role_id}/teams
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/organization-roles/{role_id}/users
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/personal-access-tokens/{pat_id}/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/projectsV2/{project_number}/drafts
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/projectsV2/{project_number}/fields
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/projectsV2/{project_number}/fields
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/projectsV2/{project_number}/items
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/projectsV2/{project_number}/items
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/projectsV2/{project_number}/views
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/properties/schema/{custom_property_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/properties/schema/{custom_property_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/properties/schema/{custom_property_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/rulesets/rule-suites/{rule_suite_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/rulesets/{ruleset_id}/history
+      resource: org://github.com/{org}
+      op: write
+    - method: PATCH
+      path: /orgs/{org}/secret-scanning/custom-patterns/{pattern_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/security-managers/teams/{team_slug}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/security-managers/teams/{team_slug}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/settings/network-configurations/{network_configuration_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/settings/network-configurations/{network_configuration_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/settings/network-configurations/{network_configuration_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/settings/network-settings/{network_settings_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/invitations
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/members
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/repos
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}/teams
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/artifacts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/caches
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/actions/caches
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/concurrency_groups
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/organization-secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/organization-variables
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/permissions
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/actions/permissions
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/policies
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/policies
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runners
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/runs
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/variables
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/actions/variables
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/actions/workflows
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/organization-secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/organization-variables
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/agents/variables
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/agents/variables
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/check-suites/preferences
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-quality/findings
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-quality/setup
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/code-quality/setup
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/code-scanning/agentic-autofixes
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/ai-scan
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/code-scanning/ai-scan
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/alerts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/analyses
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/code-scanning/default-setup
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/code-scanning/default-setup
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/code-scanning/sarifs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/codeowners/errors
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/devcontainers
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/machines
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/new
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/permissions_check
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces/secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/community/profile
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/dependabot/alerts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/dependabot/runner-settings
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/dependabot/runner-settings
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/dependabot/secrets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/dependency-graph/sbom
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/dependency-graph/snapshots
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/git/blobs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/git/commits
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/git/refs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/git/tags
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/git/trees
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/import/authors
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/import/large_files
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/import/lfs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/events
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/pages/builds
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pages/builds
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/pages/deployments
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pages/health
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/properties/values
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/properties/values
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/releases/generate-notes
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/releases/latest
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/rulesets/rule-suites
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/secret-scanning/alerts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/secret-scanning/custom-patterns
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/secret-scanning/push-protection-bypasses
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/secret-scanning/scan-history
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/security-advisories/reports
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/stargazers/count
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/stargazers/history
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/stats/code_frequency
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/stats/commit_activity
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/stats/contributors
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/stats/participation
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/stats/punch_card
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/traffic/clones
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/traffic/views
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /user/codespaces/{codespace_name}/exports/{export_id}
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/installations/{installation_id}/repositories/{repository_id}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/installations/{installation_id}/repositories/{repository_id}
+      resource: account://github.com/self
+      op: write
+    - method: POST
+      path: /user/packages/{package_type}/{package_name}/restore
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/packages/{package_type}/{package_name}/versions
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/{user_id}/projectsV2/{project_number}/drafts
+      resource: account://github.com/self
+      op: write
+    - method: POST
+      path: /users/{user_id}/projectsV2/{project_number}/views
+      resource: user://github.com/{user_id}
+      op: write
+    - method: DELETE
+      path: /users/{username}/attestations/digest/{subject_digest}
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/copilot-spaces/{space_number}/collaborators
+      resource: user://github.com/{username}
+      op: read
+    - method: POST
+      path: /users/{username}/copilot-spaces/{space_number}/collaborators
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/copilot-spaces/{space_number}/resources
+      resource: user://github.com/{username}
+      op: read
+    - method: POST
+      path: /users/{username}/copilot-spaces/{space_number}/resources
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/events/orgs/{org}
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/projectsV2/{project_number}/fields
+      resource: user://github.com/{username}
+      op: read
+    - method: POST
+      path: /users/{username}/projectsV2/{project_number}/fields
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/projectsV2/{project_number}/items
+      resource: user://github.com/{username}
+      op: read
+    - method: POST
+      path: /users/{username}/projectsV2/{project_number}/items
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/hosted-runners
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/actions/hosted-runners
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/permissions
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/actions/permissions
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/policies
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/actions/policies
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runner-groups
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/actions/runner-groups
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/actions/runners
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/secrets
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/actions/variables
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/actions/variables
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/agents/secrets
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/agents/variables
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/agents/variables
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/attestations/bulk-list
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/attestations/delete-request
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/attestations/repositories
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/code-scanning/ai-scan
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/code-scanning/ai-scan
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/code-scanning/alerts
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/code-security/configurations
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/code-security/configurations
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/codespaces/access
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/codespaces/secrets
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/billing
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot/content_exclusion
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot/content_exclusion
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/dependabot/alerts
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/dependabot/repository-access
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/dependabot/repository-access
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/dependabot/secrets
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/docker/conflicts
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/private-registries/public-key
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/properties/installations
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/properties/installations
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/properties/schema
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/properties/schema
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/properties/values
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/properties/values
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/rulesets/rule-suites
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/secret-scanning/alerts
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/secret-scanning/custom-patterns
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/secret-scanning/custom-patterns
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/secret-scanning/custom-patterns
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/secret-scanning/pattern-configurations
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/secret-scanning/pattern-configurations
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/settings/immutable-releases
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/settings/immutable-releases
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/settings/network-configurations
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/settings/network-configurations
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /user/codespaces/secrets/{secret_name}
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/codespaces/secrets/{secret_name}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/codespaces/secrets/{secret_name}
+      resource: account://github.com/self
+      op: write
+    - method: POST
+      path: /user/codespaces/{codespace_name}/exports
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/codespaces/{codespace_name}/machines
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/codespaces/{codespace_name}/publish
+      resource: account://github.com/self
+      op: write
+    - method: POST
+      path: /user/codespaces/{codespace_name}/start
+      resource: account://github.com/self
+      op: write
+    - method: POST
+      path: /user/codespaces/{codespace_name}/stop
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/installations/{installation_id}/repositories
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/memberships/orgs/{org}
+      resource: account://github.com/self
+      op: read
+    - method: PATCH
+      path: /user/memberships/orgs/{org}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/migrations/{migration_id}/archive
+      resource: account://github.com/self
+      op: read
+    - method: DELETE
+      path: /user/migrations/{migration_id}/archive
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/migrations/{migration_id}/repositories
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /users/{username}/attestations/bulk-list
+      resource: user://github.com/{username}
+      op: write
+    - method: POST
+      path: /users/{username}/attestations/delete-request
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/docker/conflicts
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/events/public
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/received_events/public
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /user/codespaces/secrets
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/docker/conflicts
+      resource: account://github.com/self
+      op: read
+    - method: PATCH
+      path: /user/email/visibility
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/marketplace_purchases/stubbed
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/memberships/orgs
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /orgs/{org}/packages/{package_type}/{package_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/packages/{package_type}/{package_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/assignees/{assignee}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/attestations/{subject_digest}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/autolinks/{autolink_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/autolinks/{autolink_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches/{branch}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/check-runs/{check_run_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/check-runs/{check_run_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/check-suites/{check_suite_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/collaborators/{username}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/collaborators/{username}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/collaborators/{username}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/comments/{comment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/commits/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/compare/{basehead}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/contents/{path}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/contents/{path}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/contents/{path}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/deployments/{deployment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/deployments/{deployment_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments/{environment_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/environments/{environment_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/environments/{environment_name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/hooks/{hook_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/hooks/{hook_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/hooks/{hook_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/invitations/{invitation_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/invitations/{invitation_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/issues/{issue_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/issues/{issue_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/keys/{key_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: DELETE
+      path: /repos/{owner}/{repo}/keys/{key_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/labels/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/labels/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/labels/{name}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/milestones/{milestone_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/milestones/{milestone_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/milestones/{milestone_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls/{pull_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/pulls/{pull_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/readme/{dir}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/releases/{release_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/releases/{release_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/releases/{release_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/rulesets/{ruleset_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/rulesets/{ruleset_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/rulesets/{ruleset_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}/security-advisories/{ghsa_id}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/stacks/{stack_number}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/statuses/{sha}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/tarball/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/zipball/{ref}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /users/{username}/packages/{package_type}/{package_name}
+      resource: user://github.com/{username}
+      op: read
+    - method: DELETE
+      path: /users/{username}/packages/{package_type}/{package_name}
+      resource: user://github.com/{username}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/attestations/{attestation_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/attestations/{subject_digest}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/blocks/{username}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/blocks/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/blocks/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/campaigns/{campaign_number}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/campaigns/{campaign_number}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/campaigns/{campaign_number}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/copilot-spaces/{space_number}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/copilot-spaces/{space_number}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/copilot-spaces/{space_number}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/hooks/{hook_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/hooks/{hook_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/hooks/{hook_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/invitations/{invitation_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PATCH
+      path: /orgs/{org}/issue-fields/{issue_field_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/issue-fields/{issue_field_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/issue-types/{issue_type_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/issue-types/{issue_type_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/members/{username}
+      resource: org://github.com/{org}
+      op: read
+    - method: DELETE
+      path: /orgs/{org}/members/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/memberships/{username}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/memberships/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/memberships/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/migrations/{migration_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/organization-roles/{role_id}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/outside_collaborators/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/outside_collaborators/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/personal-access-token-requests/{pat_request_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/personal-access-tokens/{pat_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/private-registries/{secret_name}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/private-registries/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/private-registries/{secret_name}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/projectsV2/{project_number}
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/public_members/{username}
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/public_members/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/public_members/{username}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/rulesets/{ruleset_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: PUT
+      path: /orgs/{org}/rulesets/{ruleset_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/rulesets/{ruleset_id}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/teams/{team_slug}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}/teams/{team_slug}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/teams/{team_slug}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/activity
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/assignees
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/attestations
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/autolinks
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/autolinks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/automated-security-fixes
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/automated-security-fixes
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/automated-security-fixes
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/branches
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/check-runs
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/check-suites
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/code-security-configuration
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/codespaces
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/codespaces
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/collaborators
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/comments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/commits
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/contributors
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/deployments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/deployments
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/dispatches
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/environments
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/events
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/forks
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/forks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/hash-algorithm
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/hooks
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/hooks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/immutable-releases
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/immutable-releases
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/immutable-releases
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/import
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/import
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PATCH
+      path: /repos/{owner}/{repo}/import
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/import
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/installation
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/interaction-limits
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/interaction-limits
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/interaction-limits
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/invitations
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issue-types
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/issues
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/issues
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/keys
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/keys
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/labels
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/languages
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/license
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/merge-upstream
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/merges
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/milestones
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/milestones
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/notifications
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/notifications
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pages
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pages
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: PUT
+      path: /repos/{owner}/{repo}/pages
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/pages
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/planning-statuses
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/private-vulnerability-reporting
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/private-vulnerability-reporting
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/private-vulnerability-reporting
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/pulls
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/pulls
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/readme
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/releases
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/releases
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/rulesets
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/rulesets
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/security-advisories
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/security-advisories
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/stacks
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: POST
+      path: /repos/{owner}/{repo}/stacks
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/stargazers
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/subscribers
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/subscription
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/subscription
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/subscription
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/tags
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/teams
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: GET
+      path: /repos/{owner}/{repo}/topics
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/topics
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{owner}/{repo}/transfer
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}/vulnerability-alerts
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PUT
+      path: /repos/{owner}/{repo}/vulnerability-alerts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}/vulnerability-alerts
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: POST
+      path: /repos/{template_owner}/{template_repo}/generate
+      resource: repo://github.com/{template_owner}/{template_repo}
+      op: write
+    - method: GET
+      path: /user/packages/{package_type}/{package_name}
+      resource: account://github.com/self
+      op: read
+    - method: DELETE
+      path: /user/packages/{package_type}/{package_name}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/starred/{owner}/{repo}
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/starred/{owner}/{repo}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/starred/{owner}/{repo}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /users/{username}/attestations/{attestation_id}
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/attestations/{subject_digest}
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/copilot-spaces/{space_number}
+      resource: user://github.com/{username}
+      op: read
+    - method: PUT
+      path: /users/{username}/copilot-spaces/{space_number}
+      resource: user://github.com/{username}
+      op: write
+    - method: DELETE
+      path: /users/{username}/copilot-spaces/{space_number}
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/following/{target_user}
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/projectsV2/{project_number}
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /orgs/{org}/blocks
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/campaigns
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/campaigns
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/codespaces
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/copilot-spaces
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/copilot-spaces
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/events
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/failed_invitations
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/hooks
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/hooks
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/installation
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/installations
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/interaction-limits
+      resource: org://github.com/{org}
+      op: read
+    - method: PUT
+      path: /orgs/{org}/interaction-limits
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}/interaction-limits
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/invitations
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/invitations
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/issue-fields
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/issue-fields
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/issue-types
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/issue-types
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/issues
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/members
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/migrations
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/migrations
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/organization-roles
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/outside_collaborators
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/packages
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/personal-access-token-requests
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/personal-access-token-requests
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/personal-access-tokens
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/personal-access-tokens
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/private-registries
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/private-registries
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/projectsV2
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/public_members
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/repos
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/repos
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/rulesets
+      resource: org://github.com/{org}
+      op: write
+    - method: POST
+      path: /orgs/{org}/rulesets
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/security-advisories
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /orgs/{org}/security-managers
+      resource: org://github.com/{org}
+      op: read
+    - method: GET
+      path: /orgs/{org}/teams
+      resource: org://github.com/{org}
+      op: read
+    - method: POST
+      path: /orgs/{org}/teams
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /user/blocks/{username}
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/blocks/{username}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/blocks/{username}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/codespaces/{codespace_name}
+      resource: account://github.com/self
+      op: read
+    - method: PATCH
+      path: /user/codespaces/{codespace_name}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/codespaces/{codespace_name}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/following/{username}
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/following/{username}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/following/{username}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/gpg_keys/{gpg_key_id}
+      resource: account://github.com/self
+      op: read
+    - method: DELETE
+      path: /user/gpg_keys/{gpg_key_id}
+      resource: account://github.com/self
+      op: write
+    - method: PATCH
+      path: /user/issue-fields/{issue_field_id}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/issue-fields/{issue_field_id}
+      resource: account://github.com/self
+      op: write
+    - method: PUT
+      path: /user/issue-types/{issue_type_id}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/issue-types/{issue_type_id}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/keys/{key_id}
+      resource: account://github.com/self
+      op: read
+    - method: DELETE
+      path: /user/keys/{key_id}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/migrations/{migration_id}
+      resource: account://github.com/self
+      op: read
+    - method: PATCH
+      path: /user/repository_invitations/{invitation_id}
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/repository_invitations/{invitation_id}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/ssh_signing_keys/{ssh_signing_key_id}
+      resource: account://github.com/self
+      op: read
+    - method: DELETE
+      path: /user/ssh_signing_keys/{ssh_signing_key_id}
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /users/{username}/copilot-spaces
+      resource: user://github.com/{username}
+      op: read
+    - method: POST
+      path: /users/{username}/copilot-spaces
+      resource: user://github.com/{username}
+      op: write
+    - method: GET
+      path: /users/{username}/events
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/followers
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/following
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/gists
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/gpg_keys
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/hovercard
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/installation
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/keys
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/orgs
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/packages
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/projectsV2
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/received_events
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/repos
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/social_accounts
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/ssh_signing_keys
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/starred
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /users/{username}/subscriptions
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /user/blocks
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/codespaces
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/codespaces
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/emails
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/emails
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/emails
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/followers
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/following
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/gpg_keys
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/gpg_keys
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/installations
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/interaction-limits
+      resource: account://github.com/self
+      op: read
+    - method: PUT
+      path: /user/interaction-limits
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/interaction-limits
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/issue-fields
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/issue-fields
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/issue-types
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/issue-types
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/issues
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/keys
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/keys
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/marketplace_purchases
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/migrations
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/migrations
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/orgs
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/packages
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/public_emails
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/repos
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/repos
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/repository_invitations
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/social_accounts
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/social_accounts
+      resource: account://github.com/self
+      op: write
+    - method: DELETE
+      path: /user/social_accounts
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/ssh_signing_keys
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /user/ssh_signing_keys
+      resource: account://github.com/self
+      op: write
+    - method: GET
+      path: /user/starred
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/subscriptions
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /user/teams
+      resource: account://github.com/self
+      op: read
+    - method: POST
+      path: /orgs/{org}/{security_product}/{enablement}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /repos/{owner}/{repo}
+      resource: repo://github.com/{owner}/{repo}
+      op: read
+    - method: PATCH
+      path: /repos/{owner}/{repo}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: DELETE
+      path: /repos/{owner}/{repo}
+      resource: repo://github.com/{owner}/{repo}
+      op: write
+    - method: GET
+      path: /orgs/{org}
+      resource: org://github.com/{org}
+      op: read
+    - method: PATCH
+      path: /orgs/{org}
+      resource: org://github.com/{org}
+      op: write
+    - method: DELETE
+      path: /orgs/{org}
+      resource: org://github.com/{org}
+      op: write
+    - method: GET
+      path: /user/{account_id}
+      resource: account://github.com/self
+      op: read
+    - method: GET
+      path: /users/{username}
+      resource: user://github.com/{username}
+      op: read
+    - method: GET
+      path: /user
+      resource: account://github.com/self
+      op: read
+    - method: PATCH
+      path: /user
+      resource: account://github.com/self
+      op: write
+    case_insensitive_names: true
+tools:
+  github:
+    list_issues:
+      resource: repo://git.test/{owner}/{repo}
+      op: read
+    add_comment:
+      resource: repo://git.test/{owner}/{repo}
+      op: comment
+    push_files:
+      resource: repo://git.test/{owner}/{repo}
+      op: push
+  stagingdb:
+    query:
+      resource: db://{db}
+      op: read
+    execute:
+      resource: db://{db}
+      op: write
