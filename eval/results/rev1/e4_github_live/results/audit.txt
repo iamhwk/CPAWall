@@ -1,0 +1,6 @@
+audit over 81 records
+  C1 integrity     ok
+  C2 mediation     not run
+  C3 faithfulness  ok
+  C4 consistency   ok
+  C5 approvals     ok

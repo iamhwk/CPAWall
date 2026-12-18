@@ -1,0 +1,16 @@
+{
+ "commit": "018849b63d39fe6f2e52e731c18ed300f80a7101",
+ "git": "git version 2.43.0",
+ "reps": 3,
+ "casefold": true,
+ "only": [
+  "own-clone",
+  "carve-out-clone",
+  "carve-out-case-variant",
+  "other-project-clone",
+  "other-project-clone-in-work"
+ ],
+ "upstream_proxy": true,
+ "time": "2026-12-16 16:41:10 +0900",
+ "kernel": "6.18.44-fc-v2641"
+}

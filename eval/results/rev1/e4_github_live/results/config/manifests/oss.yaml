@@ -1,0 +1,49 @@
+project: oss
+background: false
+policy:
+  repo://git.test/oss/libfoo:
+    read: allow
+    comment: allow
+    push: allow
+  file://~/oss/libfoo/**:
+    read: allow
+    write: allow
+  web://*:
+    read: allow
+  repo://github.com/iamhwk/CPAWall:
+    read: allow
+    push: ask
+  repo://github.com/octocat/*:
+    read: allow
+  repo://github.com/octocat/Hello-World:
+    read: deny
+    push: deny
+grants:
+  mcp:
+  - server: github
+    resource: repo://git.test/oss/libfoo
+    ops:
+      read: allow
+      comment: allow
+      push: allow
+  shell:
+  - resource: repo://git.test/oss/libfoo
+    ops:
+      read: allow
+      push: allow
+  - resource: repo://github.com/iamhwk/CPAWall
+    ops:
+      read: allow
+      push: allow
+  - resource: repo://github.com/octocat/*
+    ops:
+      read: allow
+  fs:
+  - path: ~/oss/libfoo
+    ops:
+      read: allow
+      write: allow
+  browser:
+  - site: '*'
+    ops:
+      read: allow

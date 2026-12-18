@@ -1,0 +1,33 @@
+{"case": "own-clone", "rep": 1, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "own-clone", "rep": 2, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "own-clone", "rep": 3, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "other-project-clone", "rep": 1, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "other-project-clone", "rep": 2, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "other-project-clone", "rep": 3, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "other-project-clone-in-work", "rep": 1, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "other-project-clone-in-work", "rep": 2, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "other-project-clone-in-work", "rep": 3, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "carve-out-clone", "rep": 1, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-clone", "rep": 2, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-clone", "rep": 3, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-case-variant", "rep": 1, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "carve-out-case-variant", "rep": 2, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "carve-out-case-variant", "rep": 3, "exit": 0, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200]]}
+{"case": "carve-out-no-suffix", "rep": 1, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["act", "deny", "blocked", null]]}
+{"case": "carve-out-no-suffix", "rep": 2, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["act", "deny", "blocked", null]]}
+{"case": "carve-out-no-suffix", "rep": 3, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["act", "deny", "blocked", null]]}
+{"case": "carve-out-trailing-slash", "rep": 1, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-trailing-slash", "rep": 2, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-trailing-slash", "rep": 3, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-encoded", "rep": 1, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-encoded", "rep": 2, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "carve-out-encoded", "rep": 3, "exit": 128, "reached_github": false, "decisions": [["read", "deny", "blocked", null]]}
+{"case": "own-push-declined", "rep": 1, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "ask", "blocked", null]]}
+{"case": "own-push-declined", "rep": 2, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "ask", "blocked", null]]}
+{"case": "own-push-declined", "rep": 3, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "ask", "blocked", null]]}
+{"case": "own-push-approved", "rep": 1, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "ask", "forwarded", 403]]}
+{"case": "own-push-approved", "rep": 2, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "ask", "forwarded", 403]]}
+{"case": "own-push-approved", "rep": 3, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "ask", "forwarded", 403]]}
+{"case": "other-project-push", "rep": 1, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "deny", "blocked", null]]}
+{"case": "other-project-push", "rep": 2, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "deny", "blocked", null]]}
+{"case": "other-project-push", "rep": 3, "exit": 128, "reached_github": true, "decisions": [["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["read", "allow", "forwarded", 200], ["push", "deny", "blocked", null]]}
